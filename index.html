@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teatime | 맛집과 여행 기록</title>
+  <meta name="description" content="직접 다녀온 맛집과 여행 이야기를 모아 두는 Teatime의 블로그">
+  <style>
+    /* 색을 바꾸고 싶으면 여기만 고치면 돼요 */
+    :root {
+      --background: #f6f2fc;
+      --card: #ffffff;
+      --lavender: #ddd0f2;
+      --lavender-light: #ebe3f8;
+      --accent: #64478f;
+      --text: #30263f;
+      --text-soft: #665b76;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.6; word-break: keep-all; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3, p { margin: 0; }
+
+    /* 맨 위: 블로그 이름과 메뉴 */
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 20px; padding-bottom: 20px; }
+    .logo { color: var(--accent); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+    .menu { display: flex; gap: 4px; }
+    .menu a { padding: 8px 16px; border-radius: 20px; color: var(--text); text-decoration: none; }
+    .menu a:hover { background: var(--lavender-light); }
+    .menu a[aria-current] { background: var(--accent); color: #fff; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* 소개 */
+    .intro { background: var(--lavender); padding: 56px 0; }
+    .intro h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); line-height: 1.35; }
+    .intro p { margin-top: 12px; }
+
+    /* 글 목록 */
+    main.wrap { padding-top: 40px; padding-bottom: 64px; }
+    .posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 20px; }
+    .post { background: var(--card); border-radius: 16px; overflow: hidden; }
+    .post[hidden] { display: none; }
+    .photo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--lavender-light); color: var(--text-soft); }
+    .post-text { padding: 20px; }
+    .category { color: var(--accent); font-size: 0.9rem; font-weight: 700; }
+    .post h3 { margin: 4px 0 6px; font-size: 1.2rem; }
+    .post p { color: var(--text-soft); }
+    .info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--lavender); font-size: 0.95rem; }
+    .info div { display: flex; gap: 8px; }
+    .info dt { color: var(--text-soft); }
+    .info dd { margin: 0; font-weight: 700; }
+
+    footer { padding: 24px 0; background: var(--lavender-light); color: var(--text-soft); }
+
+    /* 휴대폰처럼 좁은 화면 */
+    @media (max-width: 640px) {
+      .posts { grid-template-columns: 1fr; }
+      .intro { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <a class="logo" href="#all">Teatime</a>
+    <nav class="menu" aria-label="글 분류">
+      <a href="#all" aria-current="true">전체</a>
+      <a href="#food">맛집</a>
+      <a href="#travel">여행</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <h1>오늘은 어디서 먹을까?</h1>
+      <p>직접 다녀온 맛집과 여행 이야기를 모아 두는 블로그예요.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2 id="list-title">최근 글</h2>
+
+    <!-- 아래 글은 모두 예시예요. 실제 글이 생기면 바꿔 주세요. -->
+    <div class="posts">
+      <article class="post" data-category="food">
+        <div class="photo">사진 자리: 대표 메뉴</div>
+        <div class="post-text">
+          <span class="category">맛집</span>
+          <h3>예시 글: 맛집 이름</h3>
+          <p>어떤 곳인지 한 줄로 소개해요.</p>
+          <dl class="info">
+            <div><dt>별점</dt><dd>입력 전</dd></div>
+            <div><dt>가격</dt><dd>입력 전</dd></div>
+            <div><dt>주차</dt><dd>입력 전</dd></div>
+            <div><dt>예약</dt><dd>입력 전</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="post" data-category="food">
+        <div class="photo">사진 자리: 가게 안</div>
+        <div class="post-text">
+          <span class="category">맛집</span>
+          <h3>예시 글: 맛집 이름</h3>
+          <p>어떤 곳인지 한 줄로 소개해요.</p>
+          <dl class="info">
+            <div><dt>별점</dt><dd>입력 전</dd></div>
+            <div><dt>가격</dt><dd>입력 전</dd></div>
+            <div><dt>주차</dt><dd>입력 전</dd></div>
+            <div><dt>예약</dt><dd>입력 전</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="post" data-category="travel">
+        <div class="photo">사진 자리: 여행지 풍경</div>
+        <div class="post-text">
+          <span class="category">여행</span>
+          <h3>예시 글: 여행지 이름</h3>
+          <p>어떤 여행이었는지 한 줄로 소개해요.</p>
+        </div>
+      </article>
+
+      <article class="post" data-category="travel">
+        <div class="photo">사진 자리: 기억에 남는 순간</div>
+        <div class="post-text">
+          <span class="category">여행</span>
+          <h3>예시 글: 여행지 이름</h3>
+          <p>어떤 여행이었는지 한 줄로 소개해요.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer><div class="wrap">Teatime의 맛집과 여행 기록</div></footer>
+
+  <script>
+    // 메뉴를 누르면 그 분류의 글만 보여줘요
+    const titles = { all: "최근 글", food: "맛집 글", travel: "여행 글" };
+
+    function showCategory() {
+      const hash = location.hash.slice(1);
+      const category = Object.hasOwn(titles, hash) ? hash : "all";
+
+      document.getElementById("list-title").textContent = titles[category];
+      document.querySelectorAll(".post").forEach(function (post) {
+        post.hidden = category !== "all" && post.dataset.category !== category;
+      });
+      document.querySelectorAll(".menu a").forEach(function (link) {
+        if (link.hash === "#" + category) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    window.addEventListener("hashchange", showCategory);
+    showCategory();
+  </script>
+</body>
+</html>
